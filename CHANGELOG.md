@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+- Now requires `openai-php/client` 0.22, which includes a security fix.
+
 ## 1.0.13 - 2026-11-10
 
 ### Fixed
