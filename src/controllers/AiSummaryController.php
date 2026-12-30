@@ -15,6 +15,7 @@ use Craft;
 use craft\web\Controller;
 use doublesecretagency\sidekick\fields\AiSummary;
 use doublesecretagency\sidekick\helpers\AiSummaryHelper;
+use Exception;
 use yii\web\BadRequestHttpException;
 use yii\web\MethodNotAllowedHttpException;
 use yii\web\Response;
@@ -69,8 +70,23 @@ class AiSummaryController extends Controller
             ]);
         }
 
-        // Parse the field value
-        $content = AiSummaryHelper::parseField($field, $element, true);
+        try {
+
+            // Parse the field value
+            $content = AiSummaryHelper::parseField($field, $element, true);
+
+        } catch (Exception $e) {
+
+            // Log the error
+            Craft::error("Unable to generate the \"{$field->name}\" field: {$e->getMessage()}", __METHOD__);
+
+            // Return the error
+            return $this->asJson([
+                'success' => false,
+                'message' => "Unable to generate the \"{$field->name}\" field. {$e->getMessage()}"
+            ]);
+
+        }
 
         // Return the AI generated content
         return $this->asJson([

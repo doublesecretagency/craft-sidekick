@@ -11,6 +11,7 @@
 
 namespace doublesecretagency\sidekick\helpers;
 
+use Craft;
 use craft\base\Element;
 use doublesecretagency\sidekick\fields\AiSummary;
 use doublesecretagency\sidekick\Sidekick;
@@ -50,8 +51,17 @@ class AiSummaryHelper
                 continue;
             }
 
-            // Parse the new field value
-            $content[$field->handle] = self::parseField($field, $element, $field->forceRegeneration);
+            try {
+
+                // Parse the new field value
+                $content[$field->handle] = self::parseField($field, $element, $field->forceRegeneration);
+
+            } catch (Exception $e) {
+
+                // Log the error, and leave the existing value alone
+                Craft::error("Unable to generate the \"{$field->name}\" field: {$e->getMessage()}", __METHOD__);
+
+            }
 
         }
 
@@ -66,35 +76,27 @@ class AiSummaryHelper
      * @param Element $element
      * @param bool $force
      * @return string|null
+     * @throws Exception
      */
     public static function parseField(AiSummary $field, Element $element, bool $force = false): ?string
     {
-        try {
+        // Get the existing field value
+        $fieldValue = $element->getFieldValue($field->handle);
 
-            // Get the existing field value
-            $fieldValue = $element->getFieldValue($field->handle);
-
-            // If the field value already exists (and not forcing it), return it
-            if ($fieldValue && !$force) {
-                return $fieldValue;
-            }
-
-            // Get the summary instructions
-            $instructions = $field->summaryInstructions;
-
-            // If the instructions are empty, return null
-            if (!$instructions) {
-                return null;
-            }
-
-            // Summarize the element according to the given instructions
-            return Sidekick::getInstance()?->openAi->summarizeElement($element, $instructions);
-
-        } catch (Exception $exception) {
-
-            // Something went wrong, return null
-            return null;
-
+        // If the field value already exists (and not forcing it), return it
+        if ($fieldValue && !$force) {
+            return $fieldValue;
         }
+
+        // Get the summary instructions
+        $instructions = $field->summaryInstructions;
+
+        // If the instructions are empty, return null
+        if (!$instructions) {
+            return null;
+        }
+
+        // Summarize the element according to the given instructions
+        return Sidekick::getInstance()?->openAi->summarizeElement($element, $instructions);
     }
 }

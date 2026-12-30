@@ -8,6 +8,7 @@
 
 ### Fixed
 - Fixed the AI Summary "Generate" button, which stopped working when OpenAI retired `o4-mini`.
+- AI Summary errors are now shown and logged, instead of leaving the field blank.
 
 ## 1.0.13 - 2026-11-10
 
