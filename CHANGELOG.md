@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.14 - 2026-12-30
 
 ### Changed
 - Switched the chat and AI Summary field to the `gpt-6-luna` model, since OpenAI is retiring the old ones.
