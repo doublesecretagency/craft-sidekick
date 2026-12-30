@@ -18,7 +18,7 @@ class AiModel
      *
      * @const
      */
-    public const DEFAULT = 'gpt-4o';
+    public const DEFAULT = 'gpt-6-luna';
 
     /**
      * List of available AI models.
@@ -27,7 +27,7 @@ class AiModel
      */
     public const AVAILABLE = [
 //        'gpt-4.5-preview' => 'GPT-4.5 preview',
-        'gpt-4o'          => 'GPT-4o',
+        'gpt-6-luna'      => 'GPT-6 Luna',
 //        'gpt-4o-mini'     => 'GPT-4o mini',
 //        'gpt-4'           => 'GPT-4',
 //        'gpt-4-turbo'     => 'GPT-4 Turbo',

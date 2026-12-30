@@ -3,7 +3,11 @@
 ## Unreleased
 
 ### Changed
+- Switched the chat and AI Summary field to the `gpt-6-luna` model, since OpenAI is retiring the old ones.
 - Now requires `openai-php/client` 0.22, which includes a security fix.
+
+### Fixed
+- Fixed the AI Summary "Generate" button, which stopped working when OpenAI retired `o4-mini`.
 
 ## 1.0.13 - 2026-11-10
 

@@ -349,7 +349,8 @@ class OpenAIService extends Component
 
                     // Success (text or function call)
                     case 'response.output_item.done':
-                        $rerun = $this->_handleItemDone($response);
+                        // Re-run if any item was a tool call
+                        $rerun = ($this->_handleItemDone($response) || $rerun);
                         break;
 
                     // Failed (or incomplete)
@@ -452,6 +453,11 @@ class OpenAIService extends Component
             // Handle a text response
             $this->_handleTextResponse($item);
             // Don't re-run the stream
+            return false;
+        }
+
+        // If not a tool call (ie: the model's reasoning), bail
+        if ($item->type !== 'function_call') {
             return false;
         }
 
@@ -818,8 +824,7 @@ INPUT;
 
         // Perform the AI query
         $response = $this->_openAiClient->responses()->create([
-//            'model' => 'gpt-4o-mini', // Less creative, faster, cheaper
-            'model' => 'o4-mini', // More creative, slower, more expensive
+            'model' => AiModel::DEFAULT,
             'input' => $input,
         ]);
 
